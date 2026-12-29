@@ -1,0 +1,36 @@
+{
+  "name": "idyllic-app-builder",
+  "version": "0.1.0",
+  "description": "Small AI apps as plain data: a page, and the flows that its buttons start.",
+  "license": "MIT",
+  "author": "Idyllic Labs, Inc.",
+  "homepage": "https://idylliclabs.com/projects/app-builder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/idyllic-labs/app-builder.git"
+  },
+  "type": "module",
+  "bin": {
+    "builder": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./command": "./src/command.ts"
+  },
+  "files": [
+    "src",
+    "examples"
+  ],
+  "scripts": {
+    "builder": "bun src/cli.ts",
+    "play": "bun src/cli.ts play examples/monsters.json",
+    "smallest": "bun examples/smallest.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "pictures": "bun scripts/pictures.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  }
+}

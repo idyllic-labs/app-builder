@@ -1,0 +1,20 @@
+{
+  "name": "Far Postcards",
+  "page": [
+    { "id": "title", "type": "heading", "value": "A card from far away" },
+    { "id": "place", "type": "choice", "label": "Sent from", "value": "the moon", "options": ["the moon", "the sea floor", "a cloud"] },
+    { "id": "send", "type": "button", "value": "Write the card", "press": "write" },
+    { "id": "front", "type": "picture", "of": "postcard", "value": "" },
+    { "id": "back", "type": "text", "value": "" }
+  ],
+  "flows": {
+    "write": {
+      "start": ["paint", "letter"],
+      "steps": {
+        "paint": { "do": "write", "to": "front", "value": "{{place}}" },
+        "letter": { "do": "ask", "agent": "Traveller", "task": "Write a postcard from {{place}}.", "next": ["post"] },
+        "post": { "do": "write", "to": "message", "value": "{{letter}}" }
+      }
+    }
+  }
+}

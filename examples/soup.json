@@ -1,0 +1,36 @@
+{
+  "name": "Soup Court",
+  "state": { "soups": 0 },
+  "page": [
+    { "id": "title", "type": "heading", "value": "Is it soup?" },
+    { "id": "thing", "type": "input", "label": "Bring a thing before the court", "value": "cereal" },
+    { "id": "ask", "type": "button", "value": "Ask the court", "press": "rule" },
+    { "id": "bowl", "type": "picture", "of": "bowl", "value": "" },
+    { "id": "why", "type": "text", "value": "The court is sitting." },
+    { "id": "appeal", "type": "button", "value": "Appeal", "press": "again" },
+    { "id": "tally", "type": "tally", "label": "Soups found", "value": 0 }
+  ],
+  "flows": {
+    "rule": {
+      "start": ["judge"],
+      "steps": {
+        "judge": { "do": "ask", "agent": "Judge", "task": "Is {{thing}} soup? Answer Soup or Not soup.", "next": ["show", "clerk", "if-soup"] },
+        "show": { "do": "write", "to": "bowl", "value": "{{judge}}" },
+        "clerk": { "do": "ask", "agent": "Clerk", "task": "The court says that {{thing}} is: {{judge}}. Write down why.", "next": ["say-why"] },
+        "say-why": { "do": "write", "to": "why", "value": "{{clerk}}" },
+        "if-soup": { "do": "if", "value": "{{judge}}", "is": "Soup", "next": ["count"] },
+        "count": { "do": "set", "name": "soups", "add": 1, "next": ["score"] },
+        "score": { "do": "write", "to": "tally", "value": "{{count}}" }
+      }
+    },
+    "again": {
+      "start": ["rethink"],
+      "steps": {
+        "rethink": { "do": "ask", "agent": "Judge", "task": "Look at {{thing}} again. Last time you said {{bowl}}.", "next": ["turn", "regret", "relabel"] },
+        "turn": { "do": "write", "to": "bowl", "value": "{{rethink}}" },
+        "regret": { "do": "write", "to": "why", "value": "The court has slept on it. {{rethink}}." },
+        "relabel": { "do": "write", "to": "appeal", "value": "Appeal the appeal" }
+      }
+    }
+  }
+}

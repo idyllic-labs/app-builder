@@ -1,0 +1,25 @@
+{
+  "name": "Small Monsters",
+  "page": [
+    { "id": "title", "type": "heading", "value": "Who lives there?" },
+    { "id": "home", "type": "input", "label": "A dark or quiet place", "value": "under the stairs" },
+    { "id": "knock", "type": "button", "value": "Knock", "press": "meet" },
+    { "id": "portrait", "type": "picture", "of": "monster", "value": "" },
+    { "id": "who", "type": "heading", "value": "Nobody yet" },
+    { "id": "table", "type": "question", "value": "" },
+    { "id": "news", "type": "text", "value": "" }
+  ],
+  "flows": {
+    "meet": {
+      "start": ["name"],
+      "steps": {
+        "name": { "do": "ask", "agent": "Namer", "task": "Name the small monster that lives {{home}}.", "next": ["draw", "greet", "supper"] },
+        "draw": { "do": "write", "to": "portrait", "value": "{{name}}" },
+        "greet": { "do": "write", "to": "who", "value": "{{name}}" },
+        "supper": { "do": "question", "to": "table", "question": "{{name}} is hungry. What do you have?", "options": ["Moths", "Old soup", "One sock"], "next": ["feed"] },
+        "feed": { "do": "ask", "agent": "Keeper", "task": "Say what {{name}} did with {{supper}}.", "next": ["tell"] },
+        "tell": { "do": "write", "to": "news", "value": "{{feed}}" }
+      }
+    }
+  }
+}
